@@ -1,0 +1,11 @@
+# Ausgaben und Zwischendateien
+*.html
+*.pdf
+*_files/
+.quarto/
+.Rhistory
+.RData
+Rplots.pdf
+# Eigene Arbeit bleibt lokal (wird nicht hochgeladen)
+meine-arbeit/*
+!meine-arbeit/LIESMICH.md

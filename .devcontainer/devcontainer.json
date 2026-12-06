@@ -1,0 +1,40 @@
+{
+  "name": "KI-R-Werkstatt",
+
+  // Fertiges Image von GitHub (schnell). Selbst bauen: Zeile "image" löschen
+  // und die beiden Zeilen "build" darunter aktivieren.
+  "image": "ghcr.io/etschste/ki-r-werkstatt:latest",
+  // "build": { "dockerfile": "Dockerfile", "context": "." },
+
+  // Nur der Projektordner wird in den Container eingeblendet, sonst nichts.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/ki-r-werkstatt,type=bind",
+  "workspaceFolder": "/workspaces/ki-r-werkstatt",
+
+  // Anmeldung und Einstellungen von agy überstehen Neustart und Neubau.
+  "mounts": [
+    "source=ki-r-werkstatt-agy,target=/home/student/.gemini,type=volume"
+  ],
+
+  "remoteUser": "student",
+  "containerEnv": {
+    "PROJEKT": "/workspaces/ki-r-werkstatt"
+  },
+
+  "postCreateCommand": "sudo chown -R student:student /home/student/.gemini",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "REditorSupport.r",
+        "quarto.quarto"
+      ],
+      "settings": {
+        "r.plot.useHttpgd": true,
+        "r.bracketedPaste": true,
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.autoSave": "afterDelay",
+        "task.allowAutomaticTasks": "on"
+      }
+    }
+  }
+}

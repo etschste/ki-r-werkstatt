@@ -1,0 +1,19 @@
+"Verein";"Transferetat 2010";"Etat";"Punkte"
+"FC Bayern";55.7;80;67
+"Hamburger SV";19;35;61
+"TSG Hoffenheim";16.1;26;55
+"VfB Stuttgart";14.65;38;64
+"VfL Wolfsburg";12.1;60;69
+"1. FC Koeln";11;27.85;39
+"SV Werder Bremen";10.95;48;45
+"Bor. Moenchengladbach";10.4;27;31
+"Bor. Dortmund";9.7;32;59
+"Bayer 04 Leverkusen";5.25;35;49
+"FC Schalke 04";4.4;48.2;50
+"Eintracht Frankfurt";1.25;25;33
+"VfL Bochum";1.2;17;32
+"Hertha BSC Berlin";1.05;31;63
+"Hannover 96";0.4;24;40
+"Energie Cottbus";;23;30
+"Karlsruher SC";;17;29
+"Arminia Bielefeld";;15;28

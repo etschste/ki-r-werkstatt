@@ -1,0 +1,15 @@
+{
+  // Öffnet beim Start des Containers automatisch ein Terminal mit dem KI-Agenten agy.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "KI-Agent (agy) starten",
+      "type": "shell",
+      "command": "ki",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true },
+      "runOptions": { "runOn": "folderOpen" }
+    }
+  ]
+}
