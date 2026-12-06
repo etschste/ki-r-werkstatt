@@ -2,11 +2,13 @@
 # Basis: rocker/r-ver (Ubuntu 24.04, für Intel/AMD und Apple Silicon)
 FROM rocker/r-ver:4.5
 
-# Systempakete: curl für den agy-Installer, git, Schriften für Grafiken
+# Systempakete: curl für den agy-Installer, git, Schriften für Grafiken.
+# Nur Laufzeitbibliotheken (keine -dev-Pakete): die R-Pakete kommen als fertige
+# Binärpakete aus dem Posit Package Manager und müssen nicht übersetzt werden.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         curl ca-certificates git less nano sudo \
-        libxml2-dev libfontconfig1-dev libfreetype6-dev libpng-dev \
-        libharfbuzz-dev libfribidi-dev libtiff5-dev libjpeg-dev \
+        libxml2 libfontconfig1 libfreetype6 libpng16-16t64 \
+        libharfbuzz0b libfribidi0 libtiff6 libjpeg-turbo8 \
         fonts-dejavu \
     && rm -rf /var/lib/apt/lists/*
 

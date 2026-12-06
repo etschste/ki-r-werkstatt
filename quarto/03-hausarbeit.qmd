@@ -1,0 +1,91 @@
+---
+title: "Titel der Hausarbeit"
+subtitle: "Eine deskriptive Analyse der Studierendenumfrage"
+author:
+  - name: "Vorname Nachname"
+    affiliation: "Technische Hochschule Augsburg"
+date: "2026-12-06"
+lang: de
+format:
+  typst:
+    papersize: a4
+    number-sections: true
+bibliography: literatur.bib
+execute:
+  echo: false
+  message: false
+---
+
+**Studiengang:** Wirtschaftsingenieurwesen  
+**Modul:** Datenanalyse, 2. Semester  
+**Lehrperson:** Bitte ergänzen  
+**Abgabedatum:** Bitte anpassen
+
+{{< pagebreak >}}
+
+# Einleitung
+
+Formulieren Sie hier die Fragestellung und begründen Sie ihre Bedeutung.
+Als Beispiel untersuchen wir: Wie verteilen sich die angegebenen
+Körpergrößen in der Umfrage? Beschreiben Sie, was die Untersuchung leisten soll.
+
+Die Auswertung folgt dem Grundgedanken, Daten aufzubereiten und grafisch zu
+untersuchen [@wickham2023]. Berechnet wird mit R [@rcore2026].
+
+# Daten und Methode
+
+Die Beispieldaten stammen aus `Umfrage_THA_2026_03.xlsx` und enthalten mehrere
+Erhebungsjahrgänge. Beschreiben Sie Erhebung, Untersuchungseinheiten und
+Skalenniveau der verwendeten Merkmale. Die Körpergröße ist ein metrisches
+Merkmal und wird in Zentimetern angegeben.
+
+```{r}
+#| label: daten
+# p_load() lädt Pakete ohne Installation.
+pacman::p_load(tidyverse, rio, install = FALSE, update = FALSE)
+# import() liest die Excel-Datei; as_tibble() erzeugt ein Tibble.
+# Die Pipe %>% verbindet die Arbeitsschritte.
+Umfrage = rio::import("../daten/Umfrage_THA_2026_03.xlsx") %>% as_tibble()
+# drop_na() entfernt nur Fälle ohne Körpergrößenangabe.
+groessen = Umfrage %>% drop_na(Groesse)
+```
+
+Für die Beispielgrafik werden nur fehlende Körpergrößen ausgeschlossen.
+Begründen Sie bei einer eigenen Analyse jeden weiteren Filter und dokumentieren
+Sie die Anzahl der verwendeten Fälle. Prüfen Sie auffällige Werte inhaltlich,
+bevor Sie sie ausschließen.
+
+# Ergebnisse
+
+@fig-groesse zeigt die Verteilung der angegebenen Körpergrößen.
+Beschreiben Sie hier die Lage, die Streuung und auffällige Werte. Trennen Sie
+Beobachtungen von möglichen Erklärungen.
+
+```{r}
+#| label: fig-groesse
+#| fig-cap: "Verteilung der angegebenen Körpergrößen in der Umfrage"
+#| fig-width: 6
+#| fig-height: 3.5
+# ggplot() beginnt eine Grafik; aes() ordnet das Merkmal der x-Achse zu.
+# geom_histogram() bildet hier Klassen mit fünf Zentimetern Breite.
+# scale_x_continuous() und scale_y_continuous() gestalten die Achsen.
+# label_number() verwendet den Dezimalpunkt ohne Trenner für diese kleinen Werte.
+# labs() beschriftet die Achsen; theme_minimal() wählt eine schlichte Gestaltung.
+ggplot(groessen, aes(Groesse)) +
+  geom_histogram(binwidth = 5, boundary = 0, fill = "#3A6EA5", colour = "white") +
+  scale_x_continuous(labels = scales::label_number(decimal.mark = ".", big.mark = "")) +
+  scale_y_continuous(labels = scales::label_number(decimal.mark = ".", big.mark = "")) +
+  labs(x = "Körpergröße (cm)", y = "Anzahl Fragebögen") + theme_minimal()
+```
+
+# Diskussion
+
+Ordnen Sie die Ergebnisse im Hinblick auf die Fragestellung ein. Diskutieren
+Sie fehlende Angaben, Selbstselektion und die Zusammenfassung verschiedener
+Jahrgänge. Die Befragten müssen nicht die gesamte Studierendenschaft abbilden.
+
+# Fazit
+
+Beantworten Sie die Fragestellung in wenigen Sätzen. Benennen Sie eine Grenze
+der Auswertung und eine sinnvolle weiterführende Frage.
+

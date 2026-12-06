@@ -1,0 +1,15 @@
+---
+title: "Häufigkeiten in der Umfrage"
+format: html
+lang: de
+---
+
+Wie viele Fragebögen liegen je Studiengang vor? Fehlende Angaben erscheinen als `NA`.
+
+```{r}
+# p_load() lädt Pakete; install = FALSE verhindert eine Installation.
+pacman::p_load(tidyverse, rio, install = FALSE, update = FALSE)
+# import() liest Excel-Dateien; count() zählt die Zeilen je Studiengang.
+# Die Pipe %>% reicht das Ergebnis an die nächste Funktion weiter.
+rio::import("../daten/Umfrage_THA_2026_03.xlsx") %>% count(Studiengang)
+```

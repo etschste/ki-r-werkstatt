@@ -1,0 +1,112 @@
+---
+title: "Ein kleiner Bericht zur Studierendenumfrage"
+lang: de
+format:
+  html:
+    toc: true
+    embed-resources: true
+  typst:
+    papersize: a4
+execute:
+  echo: false
+  message: false
+---
+
+## Einleitung
+
+Dieser Bericht untersucht das Alter der Befragten nach Studiengang. Grundlage
+ist die lokale Umfrage der TH Augsburg mit mehreren Erhebungsjahrgängen.
+Die Ergebnisse beschreiben die eingegangenen Fragebögen.
+
+```{r}
+#| label: daten
+# p_load() lädt die benötigten Pakete ohne Installation.
+pacman::p_load(tidyverse, rio, gt, install = FALSE, update = FALSE)
+# options() legt den Dezimalpunkt und vier gültige Ziffern für Ausgaben fest.
+options(OutDec = ".", digits = 4, pillar.sigfig = 4)
+# import() liest die Excel-Datei; as_tibble() erzeugt eine übersichtliche Tabelle.
+# Die Pipe %>% reicht das Ergebnis an den nächsten Schritt weiter.
+Umfrage = rio::import("../daten/Umfrage_THA_2026_03.xlsx") %>% as_tibble()
+# nrow() zählt die Fragebögen; sum() zählt hier die mit is.na() erkannten Lücken.
+anzahl = nrow(Umfrage)
+fehlendes_alter = sum(is.na(Umfrage$Alter))
+# signif() rundet die späteren Inline-R-Werte auf vier gültige Ziffern.
+# median() bestimmt den mittleren Alterswert und lässt hier fehlende Werte aus.
+median_alter = median(Umfrage$Alter, na.rm = TRUE)
+```
+
+Die Datei enthält `r anzahl` Fragebögen. Bei `r fehlendes_alter` Fragebögen fehlt
+das Alter. Der Median beträgt `r signif(median_alter, 4)` Jahre.
+
+
+## Tabelle
+
+Für diese Auswertung verwenden wir Fragebögen mit bekanntem Studiengang und
+bekanntem Alter. Deshalb beziehen sich alle Kennzahlen der folgenden Tabelle
+auf dieselbe Teilmenge. Kleine Gruppen lassen nur vorsichtige Vergleiche zu.
+
+```{r}
+#| label: tbl-alter
+#| tbl-cap: "Alter nach Studiengang, nur vollständige Angaben"
+# drop_na() entfernt Zeilen mit fehlenden Werten in den genannten Spalten.
+auswertung = Umfrage %>% drop_na(Studiengang, Alter)
+# group_by() bildet Gruppen; summarise() berechnet ihre Kennzahlen.
+# n() zählt die Fälle, mean() berechnet den Mittelwert.
+kennzahlen = auswertung %>% group_by(Studiengang) %>%
+  summarise(Anzahl = n(), Mittelwert = mean(Alter), Median = median(Alter),
+            .groups = "drop")
+# gt() erstellt die Tabelle; fmt_number() formatiert ihre Zahlen.
+# c() bündelt die Spaltennamen; Trenner erscheinen erst ab fünf Stellen.
+# tab_options() gestaltet horizontale Linien im Booktabs-Stil.
+# tab_style() setzt Zellstile; cell_borders() definiert Rahmenlinien.
+# cells_column_labels() und cells_body() wählen Kopf- und Datenzellen.
+# px() gibt die Linienbreite in Pixeln an.
+kennzahlen %>% gt() %>%
+  fmt_number(columns = c(Anzahl, Mittelwert, Median), n_sigfig = 4,
+             dec_mark = ".", sep_mark = "\U202F", min_sep_threshold = 2) %>%
+  tab_options(
+    table.border.top.style = "solid", table.border.top.color = "black",
+    table.border.bottom.style = "solid", table.border.bottom.color = "black",
+    table.border.left.style = "none", table.border.right.style = "none",
+    column_labels.border.top.style = "none",
+    column_labels.border.bottom.style = "solid",
+    column_labels.border.bottom.color = "black",
+    table_body.hlines.style = "none", table_body.vlines.style = "none",
+    table_body.border.bottom.style = "none", stub.border.style = "none"
+  ) %>%
+  tab_style(cell_borders(sides = "top", color = "black", weight = px(2)),
+            cells_column_labels()) %>%
+  tab_style(cell_borders(sides = "bottom", color = "black", weight = px(2)),
+            cells_body(rows = nrow(kennzahlen)))
+```
+
+## Grafik
+
+@fig-alter zeigt die Verteilung des Alters für dieselben vollständigen Angaben
+wie @tbl-alter. Die Klassen sind jeweils zwei Jahre breit.
+
+```{r}
+#| label: fig-alter
+#| fig-cap: "Altersverteilung der Befragten mit vollständigen Angaben"
+#| fig-width: 6
+#| fig-height: 3.5
+# ggplot() beginnt die Grafik; aes() ordnet das Alter der x-Achse zu.
+# geom_histogram() zählt Werte in Klassen; labs() setzt Beschriftungen.
+# label_number() legt den Dezimalpunkt ohne Tausendertrenner für diese kleinen Werte fest.
+# scale_x_continuous() und scale_y_continuous() gestalten die numerischen Achsen.
+# theme_minimal() gibt der Grafik eine schlichte Gestaltung.
+ggplot(auswertung, aes(Alter)) +
+  geom_histogram(binwidth = 2, boundary = 0, fill = "#3A6EA5", colour = "white") +
+  scale_x_continuous(labels = scales::label_number(decimal.mark = ".", big.mark = "")) +
+  scale_y_continuous(labels = scales::label_number(decimal.mark = ".", big.mark = "")) +
+  labs(x = "Alter (Jahre)", y = "Anzahl Fragebögen") + theme_minimal()
+```
+
+## Fazit
+
+Der Median von `r signif(median_alter, 4)` Jahren beschreibt die Mitte der
+vorliegenden Altersangaben. Tabelle und Grafik ergänzen diese einzelne Kennzahl
+um Gruppenunterschiede und die gesamte Verteilung. Mehrere Erhebungsjahrgänge,
+fehlende Angaben und unterschiedlich große Gruppen begrenzen die Aussagekraft.
+Ein ursächlicher Einfluss des Studiengangs auf das Alter lässt sich daraus
+nicht ableiten.
