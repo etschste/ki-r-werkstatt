@@ -36,7 +36,7 @@ Standardabweichungen mit Nenner `n` und `n - 1` unterschieden. Quantile werden
 mit `type = 2` berechnet. Gewöhnliche ggplot-Boxplots verwenden Typ 7; der
 Boxplot zur Quantilsübung erhält deshalb ausdrücklich berechnete Typ-2-Werte.
 
-Zahlen werden erst für die Ausgabe gerundet. gt-Tabellen verwenden vier gültige
+Zahlen werden erst für die Ausgabe gerundet. Tabellen (tabelle() aus R/tabelle.R, Paket tinytable) verwenden vier gültige
 Ziffern, Dezimalpunkte und ab fünf Stellen schmale Leerzeichen. Identifikatoren
 wie die erfundenen Matrikelnummern bleiben unverändert. Im Rscript-Lauf können
 Grafiken in `Rplots.pdf` entstehen; in RStudio erscheinen sie im Grafikbereich.

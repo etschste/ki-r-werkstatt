@@ -6,7 +6,9 @@
 
 # ---- Pakete und Ausgabe ----
 # p_load() lädt die Pakete; install = FALSE verhindert eine Installation.
-pacman::p_load(tidyverse, rio, readxl, gt, fivethirtyeight, skimr, install = FALSE, update = FALSE)
+pacman::p_load(tidyverse, rio, readxl, fivethirtyeight, skimr, install = FALSE, update = FALSE)
+# source() führt R/tabelle.R aus und stellt so die Funktion tabelle() bereit.
+source("R/tabelle.R")
 # options() steuert die Konsolenausgabe; gerechnet wird mit voller Genauigkeit.
 options(digits = 4, pillar.sigfig = 4, OutDec = ".", scipen = 999)
 # number_options() setzt den Dezimalpunkt und unterdrückt Trenner an kleinen Achsenwerten.
@@ -191,38 +193,21 @@ Umfrage %>%
   labs(x = "mittlere Größe der Eltern (cm)", y = "eigene Größe (cm)") +
   theme_minimal()
 
-# ---- Eine publikationsreife Tabelle mit gt ----
-# Skriptabschnitt: Eine publikationsreife Tabelle mit gt.
+# ---- Eine publikationsreife Tabelle mit tinytable ----
+# Skriptabschnitt: Eine publikationsreife Tabelle (im Skript mit gt, hier mit tinytable).
 # slice() wählt Zeilen anhand ihrer Position aus.
-# gt() bereitet eine Datentabelle für die Darstellung auf.
-# tab_header() setzt die Tabellenüberschrift.
-# tab_spanner() fasst mehrere Spalten unter einer Überschrift zusammen.
-# fmt_number() formatiert Zahlen; min_sep_threshold = 2 gruppiert erst ab fünf Stellen.
-# where() wählt Spalten anhand einer Eigenschaft wie is.numeric aus.
-# cols_align() richtet Tabelleninhalte aus.
-# tab_options() legt hier horizontale Rahmenlinien im Booktabs-Stil fest.
+# tabelle() (aus R/tabelle.R) setzt die Tabelle im Booktabs-Stil:
+#   caption = Überschrift, gruppen = gemeinsame Überschrift über Spalte 1 bis 3.
+# style_tt() richtet hier zusätzlich die Textspalten 5 und 6 mittig aus.
 Umfrage %>%
   mutate(Gesamt = AusgKomm + AusgSchuhe) %>%
   arrange(desc(Gesamt)) %>%
   select(Gesamt, Kommunikation = AusgKomm, Schuhe = AusgSchuhe,
          Alter, Geschlecht, Farbe) %>%
   slice(1:10) %>%
-  gt() %>%
-  tab_header(title = "Top 10: Ausgaben für Kommunikation und Schuhe") %>%
-  tab_spanner(label = "Ausgaben (Euro)", columns = c(Gesamt, Kommunikation, Schuhe)) %>%
-  fmt_number(columns = where(is.numeric), n_sigfig = 4, dec_mark = ".",
-             sep_mark = "\U202F", min_sep_threshold = 2) %>%
-  cols_align(align = "center", columns = c(Geschlecht, Farbe)) %>%
-  tab_options(
-    table.border.top.style = "solid", table.border.top.color = "black",
-    table.border.bottom.style = "solid", table.border.bottom.color = "black",
-    table.border.left.style = "none", table.border.right.style = "none",
-    column_labels.border.top.style = "none",
-    column_labels.border.bottom.style = "solid",
-    column_labels.border.bottom.color = "black",
-    table_body.hlines.style = "none", table_body.vlines.style = "none",
-    table_body.border.bottom.style = "none", stub.border.style = "none"
-  )
+  tabelle(caption = "Top 10: Ausgaben für Kommunikation und Schuhe",
+          gruppen = list("Ausgaben (Euro)" = 1:3)) %>%
+  style_tt(j = 5:6, align = "c")
 
 # ---- Daten in Röhren ----
 # Skriptabschnitt: Daten in Röhren.

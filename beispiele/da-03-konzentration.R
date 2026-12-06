@@ -6,7 +6,9 @@
 
 # ---- Pakete und Ausgabe ----
 # p_load() lädt die Pakete; install = FALSE verhindert eine Installation.
-pacman::p_load(tidyverse, rio, gt, install = FALSE, update = FALSE)
+pacman::p_load(tidyverse, rio, install = FALSE, update = FALSE)
+# source() führt R/tabelle.R aus und stellt so die Funktion tabelle() bereit.
+source("R/tabelle.R")
 # options() steuert die Konsolenausgabe; gerechnet wird mit voller Genauigkeit.
 options(digits = 4, pillar.sigfig = 4, OutDec = ".", scipen = 999)
 # number_options() setzt den Dezimalpunkt und unterdrückt Trenner an kleinen Achsenwerten.
@@ -73,10 +75,8 @@ bind_rows(vergleich, distinct(vergleich, Beispiel, Kurve) %>% mutate(u = 0, v = 
 # as_tibble() wandelt eine Tabelle in ein übersichtlich ausgegebenes Tibble um.
 # inner_join() verbindet Tabellen über übereinstimmende Schlüsselwerte.
 # summarise() verdichtet Daten zu Kennzahlen.
-# gt() bereitet eine Datentabelle für die Darstellung auf.
-# fmt_number() formatiert Zahlen; min_sep_threshold = 2 gruppiert erst ab fünf Stellen.
-# where() wählt Spalten anhand einer Eigenschaft wie is.numeric aus.
-# tab_options() legt hier horizontale Rahmenlinien im Booktabs-Stil fest.
+# tabelle() (aus R/tabelle.R) setzt die Tabelle im Booktabs-Stil mit vier gültigen
+# Ziffern; Tausendertrenner nur in Spalten mit Werten ab 10 000.
 wid = rio::import("daten/wid_sptinc992j_deciles_2023_selected.csv") %>% as_tibble()
 kurven = tibble(country = c("US", "SE", "ZA", "DE"),
                 Land = c("USA", "Schweden", "Südafrika", "Deutschland"),
@@ -95,19 +95,8 @@ wid %>% group_by(Kurve, Land) %>%
   summarise(unten50 = sum(value[decile_nr < 5]),
             oben10 = value[decile_nr == 9],
             G = (2 * sum((decile_nr + 1) * value / sum(value)) - 11) / 10,
-            .groups = "drop") %>% arrange(G) %>% gt() %>%
-  fmt_number(columns = where(is.numeric), n_sigfig = 4, dec_mark = ".",
-             sep_mark = "\U202F", min_sep_threshold = 2) %>%
-  tab_options(
-    table.border.top.style = "solid", table.border.top.color = "black",
-    table.border.bottom.style = "solid", table.border.bottom.color = "black",
-    table.border.left.style = "none", table.border.right.style = "none",
-    column_labels.border.top.style = "none",
-    column_labels.border.bottom.style = "solid",
-    column_labels.border.bottom.color = "black",
-    table_body.hlines.style = "none", table_body.vlines.style = "none",
-    table_body.border.bottom.style = "none", stub.border.style = "none"
-  )
+            .groups = "drop") %>% arrange(G) %>%
+  tabelle()
 
 # ---- Geschwister in einer Schulklasse ----
 # Skriptabschnitt: Geschwister in einer Schulklasse.

@@ -18,7 +18,7 @@ RUN /rocker_scripts/install_quarto.sh ${QUARTO_VERSION}
 
 # R-Pakete aus dem Skript (Teil Datenanalyse) und für VS Code
 RUN install2.r --error --skipinstalled --ncpus -1 \
-        pacman tidyverse gt rio readxl writexl skimr vcd patchwork \
+        pacman tidyverse tinytable rio readxl writexl skimr vcd patchwork \
         GGally ggrepel fivethirtyeight knitr rmarkdown \
         languageserver httpgd jsonlite \
     && rm -rf /tmp/downloaded_packages

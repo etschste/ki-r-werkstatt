@@ -6,7 +6,9 @@
 
 # ---- Pakete und Ausgabe ----
 # p_load() lädt die Pakete; install = FALSE verhindert eine Installation.
-pacman::p_load(tidyverse, rio, gt, ggrepel, patchwork, install = FALSE, update = FALSE)
+pacman::p_load(tidyverse, rio, ggrepel, patchwork, install = FALSE, update = FALSE)
+# source() führt R/tabelle.R aus und stellt so die Funktion tabelle() bereit.
+source("R/tabelle.R")
 # options() steuert die Konsolenausgabe; gerechnet wird mit voller Genauigkeit.
 options(digits = 4, pillar.sigfig = 4, OutDec = ".", scipen = 999)
 # number_options() setzt den Dezimalpunkt und unterdrückt Trenner an kleinen Achsenwerten.
@@ -99,10 +101,8 @@ cor(BL0809$Etat, BL0809$Punkte)^2
 # pivot_longer() fasst mehrere Spalten in einem längeren Tabellenformat zusammen.
 # group_by() legt Gruppen für nachfolgende Berechnungen fest.
 # summarise() verdichtet Daten zu Kennzahlen.
-# gt() bereitet eine Datentabelle für die Darstellung auf.
-# fmt_number() formatiert Zahlen; min_sep_threshold = 2 gruppiert erst ab fünf Stellen.
-# where() wählt Spalten anhand einer Eigenschaft wie is.numeric aus.
-# tab_options() legt hier horizontale Rahmenlinien im Booktabs-Stil fest.
+# tabelle() (aus R/tabelle.R) setzt die Tabelle im Booktabs-Stil mit vier gültigen
+# Ziffern; Tausendertrenner nur in Spalten mit Werten ab 10 000.
 # geom_smooth() ergänzt hier eine mit lm geschätzte Gerade.
 # facet_wrap() teilt eine Grafik nach Gruppen in Teilgrafiken auf.
 # paste() verbindet Texte mit einem Trennzeichen.
@@ -111,19 +111,7 @@ anscombe_long = as_tibble(anscombe) |>
 # Ähnliche Kennzahlen können sehr verschiedene Datenmuster verbergen.
 anscombe_long |> group_by(k) |>
   summarise(a = coef(lm(y ~ x))[1], b = coef(lm(y ~ x))[2], R2 = cor(x, y)^2) |>
-  gt() |>
-  fmt_number(columns = where(is.numeric), n_sigfig = 4, dec_mark = ".",
-             sep_mark = "\U202F", min_sep_threshold = 2) |>
-  tab_options(
-    table.border.top.style = "solid", table.border.top.color = "black",
-    table.border.bottom.style = "solid", table.border.bottom.color = "black",
-    table.border.left.style = "none", table.border.right.style = "none",
-    column_labels.border.top.style = "none",
-    column_labels.border.bottom.style = "solid",
-    column_labels.border.bottom.color = "black",
-    table_body.hlines.style = "none", table_body.vlines.style = "none",
-    table_body.border.bottom.style = "none", stub.border.style = "none"
-  )
+  tabelle()
 anscombe_long |>
   ggplot(aes(x, y)) +
   geom_smooth(method = "lm", se = FALSE, colour = "#3A6EA5", linewidth = 0.9, formula = y ~ x) +

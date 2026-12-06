@@ -6,7 +6,9 @@
 
 # ---- Pakete und Ausgabe ----
 # p_load() lädt die Pakete; install = FALSE verhindert eine Installation.
-pacman::p_load(tidyverse, rio, gt, patchwork, install = FALSE, update = FALSE)
+pacman::p_load(tidyverse, rio, patchwork, install = FALSE, update = FALSE)
+# source() führt R/tabelle.R aus und stellt so die Funktion tabelle() bereit.
+source("R/tabelle.R")
 # options() steuert die Konsolenausgabe; gerechnet wird mit voller Genauigkeit.
 options(digits = 4, pillar.sigfig = 4, OutDec = ".", scipen = 999)
 # number_options() setzt den Dezimalpunkt und unterdrückt Trenner an kleinen Achsenwerten.
@@ -192,10 +194,8 @@ mean(abs(gv - m_gv) < s_gv)
 # everything() wählt alle Spalten aus.
 # list() bündelt mehrere Objekte, hier mehrere Berechnungsvorschriften.
 # pivot_longer() fasst mehrere Spalten in einem längeren Tabellenformat zusammen.
-# gt() bereitet eine Datentabelle für die Darstellung auf.
-# fmt_number() formatiert Zahlen; min_sep_threshold = 2 gruppiert erst ab fünf Stellen.
-# where() wählt Spalten anhand einer Eigenschaft wie is.numeric aus.
-# tab_options() legt hier horizontale Rahmenlinien im Booktabs-Stil fest.
+# tabelle() (aus R/tabelle.R) setzt die Tabelle im Booktabs-Stil mit vier gültigen
+# Ziffern; Tausendertrenner nur in Spalten mit Werten ab 10 000.
 sqrt(mean((x_bsp - mean(x_bsp))^2))
 # sd() und var() verwenden dagegen den Nenner n - 1.
 sd(x_bsp)
@@ -211,19 +211,7 @@ Umfrage %>%
     Variationskoeffizient   = ~ sqrt(mean((.x - mean(.x))^2)) / mean(.x)
   ))) %>%
   pivot_longer(everything(), names_to = c(".value", "Kennzahl"), names_sep = "_") %>%
-  gt() %>%
-  fmt_number(columns = where(is.numeric), n_sigfig = 4, dec_mark = ".",
-             sep_mark = "\U202F", min_sep_threshold = 2) %>%
-  tab_options(
-    table.border.top.style = "solid", table.border.top.color = "black",
-    table.border.bottom.style = "solid", table.border.bottom.color = "black",
-    table.border.left.style = "none", table.border.right.style = "none",
-    column_labels.border.top.style = "none",
-    column_labels.border.bottom.style = "solid",
-    column_labels.border.bottom.color = "black",
-    table_body.hlines.style = "none", table_body.vlines.style = "none",
-    table_body.border.bottom.style = "none", stub.border.style = "none"
-  )
+  tabelle()
 
 # ---- Großbestellungen einer Bäckerei ----
 # Skriptabschnitt: Großbestellungen einer Bäckerei.
