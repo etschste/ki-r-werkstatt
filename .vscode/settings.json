@@ -1,0 +1,6 @@
+{
+  // Gilt für diesen Ordner: keine Copilot-/Chat-Funktionen, Chat-Leiste beim Start zu.
+  // Der KI-Agent in diesem Projekt ist agy im Terminal.
+  "chat.disableAIFeatures": true,
+  "workbench.secondarySideBar.defaultVisibility": "hidden"
+}

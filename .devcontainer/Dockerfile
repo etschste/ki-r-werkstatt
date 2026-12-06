@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # ki-r-werkstatt: R, tidyverse, Quarto (mit Typst) und der KI-Agent agy
 # Basis: rocker/r-ver (Ubuntu 24.04, für Intel/AMD und Apple Silicon)
 FROM rocker/r-ver:4.5
@@ -37,3 +38,15 @@ ENV PATH="/home/student/.local/bin:${PATH}"
 # Startskript für den KI-Agenten (Modell und Denkstufe sparsam voreingestellt)
 COPY --chown=student:student ki-start.sh /home/student/.local/bin/ki
 RUN chmod +x /home/student/.local/bin/ki
+
+# agy im ersten Terminal automatisch starten (Rückfall, falls VS Code die
+# automatische Aufgabe in .vscode/tasks.json nicht ausführt). Nur einmal je
+# Containerstart; weitere Terminals bleiben normale Kommandozeilen.
+RUN cat >> /home/student/.bashrc <<'EOS'
+
+# --- KI-Agent agy automatisch starten (ki-r-werkstatt) ---
+if [[ $- == *i* && "$TERM_PROGRAM" == "vscode" && -z "$KI_AUS" ]] && mkdir /tmp/.ki-gestartet 2>/dev/null; then
+  echo "KI-Agent agy startet ... (beenden mit /quit, neu starten mit: ki)"
+  ki
+fi
+EOS

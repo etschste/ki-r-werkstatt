@@ -21,19 +21,30 @@
   },
 
   "postCreateCommand": "sudo chown -R student:student /home/student/.gemini",
+  // Bei jedem Containerstart darf agy wieder automatisch starten
+  "postStartCommand": "rm -rf /tmp/.ki-gestartet",
 
   "customizations": {
     "vscode": {
+      // Ein Minus vor der Kennung verhindert die Installation im Container:
+      // Copilot bleibt draußen, der KI-Agent ist hier agy.
       "extensions": [
         "REditorSupport.r",
-        "quarto.quarto"
+        "quarto.quarto",
+        "-GitHub.copilot",
+        "-GitHub.copilot-chat"
       ],
       "settings": {
         "r.plot.useHttpgd": true,
         "r.bracketedPaste": true,
         "terminal.integrated.defaultProfile.linux": "bash",
         "files.autoSave": "afterDelay",
-        "task.allowAutomaticTasks": "on"
+        "task.allowAutomaticTasks": "on",
+        // Keine Copilot-/Chat-Funktionen, rechte Seitenleiste (Chat) beim Start zu
+        "chat.disableAIFeatures": true,
+        "workbench.secondarySideBar.defaultVisibility": "hidden",
+        // Terminalbereich beim Start zeigen (dort startet agy)
+        "terminal.integrated.hideOnStartup": "never"
       }
     }
   }
