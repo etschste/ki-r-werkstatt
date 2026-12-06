@@ -39,9 +39,8 @@ ENV PATH="/home/student/.local/bin:${PATH}"
 COPY --chown=student:student ki-start.sh /home/student/.local/bin/ki
 RUN chmod +x /home/student/.local/bin/ki
 
-# agy im ersten Terminal automatisch starten (Rückfall, falls VS Code die
-# automatische Aufgabe in .vscode/tasks.json nicht ausführt). Nur einmal je
-# Containerstart; weitere Terminals bleiben normale Kommandozeilen.
+# agy im ersten Terminal automatisch starten. Nur einmal je Containerstart;
+# weitere Terminals bleiben normale Kommandozeilen.
 RUN cat >> /home/student/.bashrc <<'EOS'
 
 # --- KI-Agent agy automatisch starten (ki-r-werkstatt) ---

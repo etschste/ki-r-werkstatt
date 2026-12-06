@@ -39,7 +39,6 @@
         "r.bracketedPaste": true,
         "terminal.integrated.defaultProfile.linux": "bash",
         "files.autoSave": "afterDelay",
-        "task.allowAutomaticTasks": "on",
         // Keine Copilot-/Chat-Funktionen, rechte Seitenleiste (Chat) beim Start zu
         "chat.disableAIFeatures": true,
         "workbench.secondarySideBar.defaultVisibility": "hidden",
