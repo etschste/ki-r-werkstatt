@@ -9,7 +9,7 @@ Arbeitsumgebung für die Datenanalyse mit **R**, **Quarto** und dem KI-Agenten *
 1. Docker Desktop und Visual Studio Code mit der Erweiterung *Dev Containers* installieren.
 2. Oben auf **Code > Download ZIP** klicken, die ZIP-Datei entpacken.
 3. Den entpackten Ordner in VS Code öffnen und *Reopen in Container* wählen.
-4. Im Terminal startet der KI-Agent; mit dem THA-Konto anmelden.
+4. Neues Terminal öffnen (Strg+Umschalt+ö, Mac: Ctrl+Umschalt+`): Dort startet der KI-Agent agy; mit dem THA-Konto anmelden.
 
 Ohne Docker (auch iPad/Android): **Code > Codespaces > Create codespace on main**.
 
